@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-genesis-primary: #6366f1;
+  --color-genesis-primary-hover: #4f46e5;
+  --color-genesis-bg: #fafafa;
+  --color-genesis-surface: #ffffff;
+  --color-genesis-text: #0a0a0a;
+  --color-genesis-text-secondary: #6b6b6b;
+  --color-genesis-border: #e8e8ec;
+  --color-genesis-neutral: #9c9c9c;
+  --color-genesis-success: #10b981;
+  --color-genesis-warning: #f59e0b;
+  --color-genesis-error: #ef4444;
+  --shadow-genesis-card-hover: 0 8px 30px rgb(0 0 0 / 0.08);
+  --shadow-genesis-primary-glow: 0 4px 12px rgb(99 102 241 / 0.35);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-genesis-bg);
+  color: var(--color-genesis-text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+
+  .app-shell {
+    @apply min-h-screen bg-genesis-bg text-genesis-text;
+  }
+
+  .app-card {
+    @apply rounded-xl border border-genesis-border bg-genesis-surface shadow-none transition-all duration-200;
+  }
+
+  .app-card:hover {
+    @apply -translate-y-0.5;
+    box-shadow: var(--shadow-genesis-card-hover);
+  }
+
+  .app-panel {
+    @apply rounded-lg border border-genesis-border bg-genesis-bg;
+  }
+
+  .app-overline {
+    @apply text-[11px] font-medium uppercase tracking-[0.12em] text-genesis-text-secondary;
+  }
+
+  .app-heading-page {
+    @apply font-display text-[clamp(1.75rem,4vw,2rem)] text-genesis-text;
+  }
+
+  .app-heading-section {
+    @apply font-display text-xl text-genesis-text;
+  }
+
+  .app-input {
+    @apply w-full rounded-md border border-genesis-border bg-genesis-surface px-3.5 py-2.5 text-[14px] text-genesis-text outline-none transition;
+  }
+
+  .app-input::placeholder {
+    color: var(--color-genesis-neutral);
+  }
+
+  .app-input:focus {
+    border-color: var(--color-genesis-primary);
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 0.12);
+  }
+
+  .app-btn-primary {
+    @apply rounded-md bg-genesis-primary px-4 py-2.5 text-sm font-medium text-white outline-none transition;
+  }
+
+  .app-btn-primary:hover:not(:disabled) {
+    @apply -translate-y-px bg-genesis-primary-hover;
+    box-shadow: var(--shadow-genesis-primary-glow);
+  }
+
+  .app-btn-primary:active:not(:disabled) {
+    @apply translate-y-0;
+  }
+
+  .app-btn-primary:disabled {
+    @apply translate-y-0 cursor-not-allowed border border-genesis-border bg-genesis-bg text-genesis-text-secondary shadow-none;
+  }
+
+  .app-btn-secondary {
+    @apply rounded-md border border-genesis-border bg-genesis-surface px-4 py-2.5 text-sm font-medium text-genesis-text outline-none transition;
+  }
+
+  .app-btn-secondary:hover {
+    @apply -translate-y-px bg-genesis-bg;
+  }
+
+  .app-btn-destructive {
+    @apply rounded-md border border-genesis-error/30 bg-genesis-surface px-3 py-1.5 text-xs font-medium text-genesis-error outline-none transition;
+  }
+
+  .app-btn-destructive:hover:not(:disabled) {
+    @apply -translate-y-px border-genesis-error/50 bg-red-50;
+  }
+
+  .app-btn-destructive:disabled {
+    @apply cursor-not-allowed opacity-40;
+  }
+
+  .app-link {
+    @apply font-medium text-genesis-primary underline-offset-2 hover:text-genesis-primary-hover hover:underline;
+  }
+}
